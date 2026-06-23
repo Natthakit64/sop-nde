@@ -1,0 +1,104 @@
+{
+  "scenarios": [
+    {
+      "reportTime": "22 Jun 2026 · 14:10 ICT",
+      "samples": [
+        { "time": "08:00", "aqi": 64, "cemsThresholdPct": 58, "codBodRisk": 38, "anomalyScore": 0.42, "waterReserve": 76, "erpDemandVsBaseline": 2, "rainChance": 42, "weatherImpact": 28 },
+        { "time": "09:00", "aqi": 68, "cemsThresholdPct": 60, "codBodRisk": 39, "anomalyScore": 0.45, "waterReserve": 75, "erpDemandVsBaseline": 3, "rainChance": 40, "weatherImpact": 30 },
+        { "time": "10:00", "aqi": 73, "cemsThresholdPct": 64, "codBodRisk": 42, "anomalyScore": 0.49, "waterReserve": 73, "erpDemandVsBaseline": 5, "rainChance": 36, "weatherImpact": 34 },
+        { "time": "11:00", "aqi": 82, "cemsThresholdPct": 72, "codBodRisk": 46, "anomalyScore": 0.56, "waterReserve": 72, "erpDemandVsBaseline": 7, "rainChance": 30, "weatherImpact": 38 },
+        { "time": "12:00", "aqi": 96, "cemsThresholdPct": 91, "codBodRisk": 54, "anomalyScore": 0.68, "waterReserve": 70, "erpDemandVsBaseline": 10, "rainChance": 24, "weatherImpact": 40 },
+        { "time": "13:00", "aqi": 118, "cemsThresholdPct": 112, "codBodRisk": 58, "anomalyScore": 0.79, "waterReserve": 69, "erpDemandVsBaseline": 12, "rainChance": 20, "weatherImpact": 42 },
+        { "time": "14:00", "aqi": 126, "cemsThresholdPct": 118, "codBodRisk": 60, "anomalyScore": 0.91, "waterReserve": 68, "erpDemandVsBaseline": 12, "rainChance": 18, "weatherImpact": 42 }
+      ],
+      "operations": {
+        "kpiOnTrack": 7,
+        "kpiTotal": 8,
+        "projectProgressPct": 91,
+        "slaClosurePct": 91
+      },
+      "sourceQuality": [
+        { "name": "Water Level", "mode": "Near real-time", "updated": "2 min ago", "quality": 97, "status": "Accepted", "type": "success" },
+        { "name": "Weather", "mode": "Reference", "updated": "15 min ago", "quality": 93, "status": "Accepted", "type": "success" },
+        { "name": "Air Quality", "mode": "Near real-time", "updated": "1 min ago", "quality": 90, "status": "Accepted", "type": "success" },
+        { "name": "COD/BOD", "mode": "Batch", "updated": "09:30", "quality": 84, "status": "Accepted", "type": "success" },
+        { "name": "CEMS", "mode": "Near real-time", "updated": "1 min ago", "quality": 72, "status": "Needs sensor review", "type": "warning" },
+        { "name": "ERP Utility", "mode": "Batch", "updated": "13:00", "quality": 91, "status": "Accepted", "type": "success" },
+        { "name": "KPI / PMP", "mode": "Batch", "updated": "Today", "quality": 87, "status": "Accepted", "type": "success" },
+        { "name": "GIS / EIA / WTMS", "mode": "Reference", "updated": "Today", "quality": 92, "status": "Accepted", "type": "success" }
+      ]
+    },
+    {
+      "reportTime": "22 Jun 2026 · 14:25 ICT",
+      "samples": [
+        { "time": "08:25", "aqi": 66, "cemsThresholdPct": 60, "codBodRisk": 39, "anomalyScore": 0.43, "waterReserve": 76, "erpDemandVsBaseline": 2, "rainChance": 42, "weatherImpact": 28 },
+        { "time": "09:25", "aqi": 70, "cemsThresholdPct": 63, "codBodRisk": 41, "anomalyScore": 0.47, "waterReserve": 75, "erpDemandVsBaseline": 4, "rainChance": 40, "weatherImpact": 30 },
+        { "time": "10:25", "aqi": 76, "cemsThresholdPct": 67, "codBodRisk": 44, "anomalyScore": 0.51, "waterReserve": 74, "erpDemandVsBaseline": 5, "rainChance": 38, "weatherImpact": 32 },
+        { "time": "11:25", "aqi": 86, "cemsThresholdPct": 76, "codBodRisk": 49, "anomalyScore": 0.59, "waterReserve": 72, "erpDemandVsBaseline": 7, "rainChance": 34, "weatherImpact": 35 },
+        { "time": "12:25", "aqi": 101, "cemsThresholdPct": 94, "codBodRisk": 55, "anomalyScore": 0.7, "waterReserve": 71, "erpDemandVsBaseline": 9, "rainChance": 28, "weatherImpact": 38 },
+        { "time": "13:25", "aqi": 123, "cemsThresholdPct": 116, "codBodRisk": 60, "anomalyScore": 0.81, "waterReserve": 69, "erpDemandVsBaseline": 10, "rainChance": 21, "weatherImpact": 41 },
+        { "time": "14:25", "aqi": 121, "cemsThresholdPct": 113, "codBodRisk": 58, "anomalyScore": 0.84, "waterReserve": 69, "erpDemandVsBaseline": 9, "rainChance": 20, "weatherImpact": 40 }
+      ],
+      "operations": {
+        "kpiOnTrack": 7,
+        "kpiTotal": 8,
+        "projectProgressPct": 91,
+        "slaClosurePct": 90
+      },
+      "sourceQuality": [
+        { "name": "Water Level", "mode": "Near real-time", "updated": "2 min ago", "quality": 97, "status": "Accepted", "type": "success" },
+        { "name": "Weather", "mode": "Reference", "updated": "15 min ago", "quality": 93, "status": "Accepted", "type": "success" },
+        { "name": "Air Quality", "mode": "Near real-time", "updated": "1 min ago", "quality": 92, "status": "Accepted", "type": "success" },
+        { "name": "COD/BOD", "mode": "Batch", "updated": "09:30", "quality": 84, "status": "Accepted", "type": "success" },
+        { "name": "CEMS", "mode": "Near real-time", "updated": "1 min ago", "quality": 78, "status": "Field validation", "type": "warning" },
+        { "name": "ERP Utility", "mode": "Batch", "updated": "13:00", "quality": 91, "status": "Accepted", "type": "success" },
+        { "name": "KPI / PMP", "mode": "Batch", "updated": "Today", "quality": 87, "status": "Accepted", "type": "success" },
+        { "name": "GIS / EIA / WTMS", "mode": "Reference", "updated": "Today", "quality": 92, "status": "Accepted", "type": "success" }
+      ]
+    }
+  ],
+  "historical": {
+    "week": {
+      "labels": {
+        "th": ["จ", "อ", "พ", "พฤ", "ศ", "ส", "อา"],
+        "en": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+      },
+      "records": [
+        { "iehi": 78, "envRisk": 61, "resourceRisk": 51, "priorityAlerts": 1, "slaClosure": 93, "waterReserve": 76 },
+        { "iehi": 77, "envRisk": 64, "resourceRisk": 52, "priorityAlerts": 1, "slaClosure": 92, "waterReserve": 75 },
+        { "iehi": 76, "envRisk": 66, "resourceRisk": 54, "priorityAlerts": 2, "slaClosure": 91, "waterReserve": 73 },
+        { "iehi": 75, "envRisk": 71, "resourceRisk": 56, "priorityAlerts": 2, "slaClosure": 91, "waterReserve": 72 },
+        { "iehi": 73, "envRisk": 79, "resourceRisk": 58, "priorityAlerts": 3, "slaClosure": 89, "waterReserve": 70 },
+        { "iehi": 74, "envRisk": 80, "resourceRisk": 57, "priorityAlerts": 1, "slaClosure": 90, "waterReserve": 69 },
+        { "iehi": 72, "envRisk": 84, "resourceRisk": 58, "priorityAlerts": 2, "slaClosure": 91, "waterReserve": 68 }
+      ],
+      "previousAlerts": 9
+    },
+    "month": {
+      "labels": {
+        "th": ["W1", "W2", "W3", "W4"],
+        "en": ["W1", "W2", "W3", "W4"]
+      },
+      "records": [
+        { "iehi": 80, "envRisk": 56, "resourceRisk": 48, "priorityAlerts": 7, "slaClosure": 91, "waterReserve": 76 },
+        { "iehi": 78, "envRisk": 61, "resourceRisk": 52, "priorityAlerts": 8, "slaClosure": 90, "waterReserve": 74 },
+        { "iehi": 75, "envRisk": 69, "resourceRisk": 55, "priorityAlerts": 11, "slaClosure": 88, "waterReserve": 71 },
+        { "iehi": 72, "envRisk": 78, "resourceRisk": 58, "priorityAlerts": 12, "slaClosure": 86, "waterReserve": 68 }
+      ],
+      "previousAlerts": 31
+    },
+    "year": {
+      "labels": {
+        "th": ["Q1", "Q2", "Q3", "Q4"],
+        "en": ["Q1", "Q2", "Q3", "Q4"]
+      },
+      "records": [
+        { "iehi": 82, "envRisk": 48, "resourceRisk": 44, "priorityAlerts": 28, "slaClosure": 91, "waterReserve": 79, "falseAlarmReduction": 10 },
+        { "iehi": 80, "envRisk": 54, "resourceRisk": 49, "priorityAlerts": 31, "slaClosure": 90, "waterReserve": 77, "falseAlarmReduction": 14 },
+        { "iehi": 77, "envRisk": 62, "resourceRisk": 53, "priorityAlerts": 39, "slaClosure": 90, "waterReserve": 75, "falseAlarmReduction": 16 },
+        { "iehi": 74, "envRisk": 68, "resourceRisk": 57, "priorityAlerts": 44, "slaClosure": 89, "waterReserve": 71, "falseAlarmReduction": 18 }
+      ],
+      "previousAlerts": 151
+    }
+  }
+}

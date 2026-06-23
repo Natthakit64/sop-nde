@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Operation Control Center Demo</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" data-i18n="appName">Smart Operation Control Center</p>
+          </div>
+          <div class="topbar-actions">
+            <button class="language-toggle" id="languageToggle" type="button">EN</button>
+            <div class="live-status" aria-live="polite">
+              <span class="pulse"></span>
+              <span id="clock">--:--:--</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="view active" id="overview" aria-labelledby="overviewTitle">
+          <div class="executive-page">
+            <section class="executive-hero" id="summaryTop">
+              <div class="hero-copy">
+                <p class="eyebrow" data-i18n="dailyBrief">Daily Executive Brief</p>
+                <h2 id="overviewTitle">นิคมอยู่ในระดับ Warning จากความเสี่ยงสิ่งแวดล้อม Zone B</h2>
+                <p id="executiveHeadline">
+                  AI ตรวจพบความสัมพันธ์ระหว่าง CEMS Stack B2, ค่า AQI ที่สูงขึ้น และทิศทางลม NE
+                  แนะนำให้อนุมัติการตรวจสอบภาคสนามภายใน 30 นาที
+                </p>
+              </div>
+              <div class="hero-actions">
+                <span class="report-date">22 Jun 2026 · 14:10 ICT</span>
+                <button class="primary-btn" id="runAnalysis" type="button" data-i18n="refreshAnalysis">Refresh AI Analysis</button>
+              </div>
+            </section>
+
+            <section class="executive-status-grid" aria-label="Executive status metrics">
+              <article class="health-card primary-health health-warning">
+                <span class="metric-label" data-i18n="kpiIehi">Industrial Estate Health Index</span>
+                <div class="score-row">
+                  <div class="gauge warning" id="iehiGauge" style="--score: 72">
+                    <span id="iehiValue">72</span>
+                  </div>
+                  <div>
+                    <strong class="metric-title warning" id="iehiStatus">Warning</strong>
+                    <p id="iehiReason">ลดลง 14 จุดจาก baseline เพราะ Environmental Risk ใน Zone B</p>
+                  </div>
+                </div>
+              </article>
+              <article class="health-card health-danger">
+                <span class="metric-label" data-i18n="kpiEnv">Environmental Risk</span>
+                <div class="score-row">
+                  <div class="gauge danger" id="envRiskGauge" style="--score: 84">
+                    <span id="envRisk">84</span>
+                  </div>
+                  <p>CEMS เกิน threshold และ AQI เพิ่มขึ้นต่อเนื่อง</p>
+                </div>
+              </article>
+              <article class="health-card health-warning">
+                <span class="metric-label" data-i18n="kpiResource">Resource Risk</span>
+                <div class="score-row">
+                  <div class="gauge warning" id="resourceRiskGauge" style="--score: 58">
+                    <span id="resourceRisk">58</span>
+                  </div>
+                  <p>Water reserve ควบคุมได้ แต่ demand จาก ERP สูงกว่าปกติ</p>
+                </div>
+              </article>
+              <article class="health-card health-success">
+                <span class="metric-label" data-i18n="kpiOperations">Operations</span>
+                <div class="score-row">
+                  <div class="gauge success" id="operationScoreGauge" style="--score: 91">
+                    <span id="operationScore">91%</span>
+                  </div>
+                  <p>KPI และ PMP ส่วนใหญ่ยังอยู่ในแผน</p>
+                </div>
+              </article>
+              <article class="health-card health-info">
+                <span class="metric-label" data-i18n="kpiDataConfidence">Data Confidence</span>
+                <div class="score-row">
+                  <div class="gauge info" id="dataConfidenceGauge" style="--score: 88">
+                    <span id="dataConfidence">88%</span>
+                  </div>
+                  <p>ข้อมูล CEMS ต้องยืนยัน sensor health เพิ่มเติม</p>
+                </div>
+              </article>
+            </section>
+
+            <section class="risk-grid" id="riskSection">
+              <article class="panel map-panel">
+                <div class="panel-header">
+                  <div>
+                    <h3 data-i18n="gisTitle">GIS Risk Context</h3>
+                    <p data-i18n="gisDesc">พื้นที่เสี่ยง, sensor anomaly และผลกระทบเชิงพื้นที่</p>
+                  </div>
+                  <span class="status-badge danger" data-i18n="zonePriority">Zone B Priority</span>
+                </div>
+                <div
+                  class="estate-map leaflet-map"
+                  id="estateMap"
+                  role="img"
+                  aria-label="Leaflet map showing estate zones, CEMS alert point, and water reserve"
+                ></div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3 data-i18n="alertsTitle">Priority Alerts</h3>
+                    <p data-i18n="alertsDesc">จัดลำดับตาม risk score และผลกระทบต่อการบริหาร</p>
+                  </div>
+                </div>
+                <div class="alert-list compact-list" id="alertList"></div>
+                <div class="decision-under-alerts" id="decisionSection">
+                  <div class="panel-header decision-under-alerts-header">
+                    <div>
+                      <h3 data-i18n="decisionTitle">Executive Decision Required</h3>
+                      <p data-i18n="decisionDesc">Decisions needed for this briefing cycle</p>
+                    </div>
+                    <span class="status-badge danger" data-i18n="decisionSla">30 min SLA</span>
+                  </div>
+                  <div class="decision-list" id="decisionList"></div>
+                </div>
+              </article>
+            </section>
+
+            <section class="panel" id="trendSection">
+              <div class="panel-header">
+                <div>
+                  <h3 data-i18n="trendTitle">Trend & Risk Drivers</h3>
+                  <p data-i18n="trendDesc">กราฟที่ผู้บริหารใช้ตรวจเหตุผลของคะแนน IEHI และข้อเสนอแนะจาก AI</p>
+                </div>
+              </div>
+              <div class="trend-grid">
+                <article class="chart-card-flat">
+                  <h4 data-i18n="chartEnvTrend">Environmental Risk Trend</h4>
+                  <canvas id="envTrendChart" width="640" height="260"></canvas>
+                </article>
+                <article class="chart-card-flat">
+                  <h4 data-i18n="chartResourceTrend">Resource & Demand Trend</h4>
+                  <canvas id="resourceTrendChart" width="640" height="260"></canvas>
+                </article>
+                <article class="chart-card-flat">
+                  <h4 data-i18n="chartRiskMix">Risk Contribution</h4>
+                  <canvas id="riskMixChart" width="360" height="240"></canvas>
+                  <div class="chart-legend" id="riskMixLegend"></div>
+                </article>
+                <article class="chart-card-flat">
+                  <h4 data-i18n="chartProgress">Strategic Progress</h4>
+                  <div class="driver-list" id="driverList"></div>
+                </article>
+              </div>
+            </section>
+
+            <section class="panel" id="aiAnalyticsSection">
+              <div class="panel-header">
+                <div>
+                  <h3 data-i18n="aiInputsTitle">AI Calculation Inputs</h3>
+                  <p data-i18n="aiInputsDesc">สัญญาณและโมดูลเบื้องหลังที่ AI ใช้ประกอบคะแนนและข้อเสนอแนะ</p>
+                </div>
+                <span class="status-badge success" data-i18n="inputsActive">4 inputs active</span>
+              </div>
+              <div class="ai-module-grid" id="aiModuleGrid"></div>
+            </section>
+
+            <section class="panel" id="historySection">
+              <div class="panel-header history-header">
+                <div>
+                  <h3 data-i18n="historyTitle">สถิติย้อนหลัง</h3>
+                  <p data-i18n="historyDesc">ดูแนวโน้มเหตุการณ์และประสิทธิภาพการจัดการย้อนหลัง</p>
+                </div>
+                <div class="history-controls" id="historyControls" role="tablist" aria-label="Historical range">
+                  <button class="history-toggle active" type="button" role="tab" aria-selected="true" data-history-range="week" data-i18n="historyWeek">รายอาทิตย์</button>
+                  <button class="history-toggle" type="button" role="tab" aria-selected="false" data-history-range="month" data-i18n="historyMonth">รายเดือน</button>
+                  <button class="history-toggle" type="button" role="tab" aria-selected="false" data-history-range="year" data-i18n="historyYear">รายปี</button>
+                </div>
+              </div>
+              <div class="history-summary-grid" id="historySummary"></div>
+              <div class="history-layout">
+                <article class="chart-card-flat history-chart-card">
+                  <h4 data-i18n="historyTrendTitle">แนวโน้มคะแนนย้อนหลัง</h4>
+                  <canvas id="historyTrendChart" width="760" height="280"></canvas>
+                </article>
+                <article class="history-insight-card">
+                  <h4 data-i18n="historyInsightTitle">ข้อสังเกตสำหรับผู้บริหาร</h4>
+                  <ul class="history-insight-list" id="historyInsightList"></ul>
+                </article>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
